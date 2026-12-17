@@ -1,0 +1,31 @@
+[package]
+name = "proutils"
+version = "0.1.0"
+edition = "2021"
+description = "ProUtils: formateadores JSON/XML, conversor XSLT, XML a JSON, Base64 y scripts Python"
+
+[lib]
+name = "proutils"
+path = "src/lib.rs"
+
+[[bin]]
+name = "proutils"
+path = "src/main.rs"
+
+[[bin]]
+name = "proutils-cli"
+path = "src/bin/cli.rs"
+
+[dependencies]
+base64 = "0.23.1"
+eframe = { version = "0.38.1", default-features = false, features = ["wgpu", "default_fonts", "clipboard"] }
+encoding_rs = "0.8.44"
+rfd = "0.18.0"
+serde = "1.0.230"
+serde_json = { version = "1.0.157", features = ["preserve_order", "arbitrary_precision"] }
+xpath-ir = { version = "0.3.0", package = "weft-xpath-ir", default-features = false, features = ["xslt"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
